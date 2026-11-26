@@ -6,7 +6,7 @@ Meta-Learning for Imbalanced Regression (Meta-IR) is a recommendation system des
 
 ## Contents
 This file contains:
-- **META_IR.py** with the code implemented.
+- **META_IR.ipynb** with the code implemented.
 - **data** with the 218 datasets.
 
 ## Example:

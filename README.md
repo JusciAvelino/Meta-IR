@@ -8,6 +8,8 @@ Meta-Learning for Imbalanced Regression (Meta-IR) is a recommendation system des
 This file contains:
 - **META_IR.ipynb** with the code implemented.
 - **data** with the 218 datasets.
+- **META.csv** with the recommendations of Meta-IR and of the baselines (Majority and Random) for each dataset.
+- **MetaBase.csv** with the meta-base of the 218 datasets: meta-features and meta-targets (best model and best strategy by F1-scoreR and by SERA).
 - **cluster** with the scripts used to run the experiments of the paper on the SLURM cluster (see `cluster/README.md`).
 
 ## Experimental setup

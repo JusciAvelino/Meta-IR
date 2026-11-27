@@ -16,7 +16,7 @@ The scripts are kept as they were run on the SLURM cluster, so that the results 
 2. **Cluster jobs** (`jobs/`). One SLURM script per experiment script (Python 3.10).
 3. **Aggregation** (`results/aggregate_results.R`). Reads the saved predictions and computes F1-scoreR and SERA (mean and standard deviation over the 20 folds) for each dataset and configuration.
 4. **Meta-features** (`meta_features/meta-features.R`). Complexity measures from the ECoL package (linearity, dimensionality, correlation and smoothness, summarised by mean, min, max and sd).
-5. **Meta-learning** (`meta_learning/meta_aprendizado.py`). Leave-one-out evaluation of the Random Forest meta-classifier on the meta-base (`meta_learning/MetaBase.csv`, included here).
+5. **Meta-learning** (`meta_learning/meta_aprendizado.py`). Leave-one-out evaluation of the Random Forest meta-classifier on the meta-base (`MetaBase.csv` in the root of the repository).
 6. **Runtime** (`runtime/time.py`). Measures training and test time of the pipelines.
 
 ## Requirements

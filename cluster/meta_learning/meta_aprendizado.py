@@ -18,7 +18,7 @@ import time
 import warnings
 warnings.filterwarnings('ignore')
 
-mb = pd.read_csv('MetaBase.csv')
+mb = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'MetaBase.csv'))
 mb
 
 X = mb.drop(["Dataset", "model.F1", "strategy.F1", "model.SERA", "strategy.SERA", "pred_model_F1", "pred_strategy_F1", "pred_model_SERA", "pred_strategy_SERA"], axis=1, errors="ignore")

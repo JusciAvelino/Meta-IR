@@ -8,6 +8,16 @@ Meta-Learning for Imbalanced Regression (Meta-IR) is a recommendation system des
 This file contains:
 - **META_IR.ipynb** with the code implemented.
 - **data** with the 218 datasets.
+- **cluster** with the scripts used to run the experiments of the paper on the SLURM cluster (see `cluster/README.md`).
+
+## Experimental setup
+
+The notebook reproduces the setup used in the paper:
+
+- 6 regressors (Bagging, Decision Tree, MLP, Random Forest, SVR and XGBoost), each tuned with a grid search;
+- 7 resampling strategies (SMOGN, random undersampling, random oversampling, SMOTER, Gaussian noise, WERCS and no resampling), each evaluated with the parameter values used in the paper;
+- repeated k-fold cross-validation (10 folds × 2 repetitions, `random_state=42`), evaluated with F1-scoreR and SERA (relevance threshold 0.8);
+- the meta-target of each dataset is the best of the 42 pipelines (regressor + strategy), keeping the best strategy configuration of each pipeline.
 
 ## Example:
 
@@ -47,17 +57,14 @@ def run_full_meta_ir_pipeline(folder_path):
 
     print("Concatenating meta-targets with meta-features...")
 
-    m_sera = pd.concat(
-    [sera_meta_target[['dataset', 'model', 'strategy']].reset_index(drop=True),
-     meta_features.reset_index(drop=True)],
-    axis=1
-    )
+    # Match meta-targets and meta-features by dataset name.
+    m_sera = sera_meta_target[['dataset', 'model', 'strategy']].merge(meta_features, on='dataset')
+    m_f1 = f1_meta_target[['dataset', 'model', 'strategy']].merge(meta_features, on='dataset')
 
-    m_f1 = pd.concat(
-    [f1_meta_target[['dataset', 'model', 'strategy']].reset_index(drop=True),
-     meta_features.reset_index(drop=True)],
-    axis=1
-    )
+    # Save the meta-bases so that the costly meta-target step is not lost.
+    meta_target.to_csv('meta_target.csv', index=False)
+    m_sera.to_csv('meta_base_sera.csv', index=False)
+    m_f1.to_csv('meta_base_f1.csv', index=False)
 
     # Run independent training
     print("Running independent training...")
@@ -90,7 +97,7 @@ run_full_meta_ir_pipeline(folder_path)
 
 To run this project you will need the following dependencies:
 
-* Python >= 3.6
+* Python >= 3.10
 * pandas
 * numpy
 * scikit-learn
@@ -101,4 +108,7 @@ To run this project you will need the following dependencies:
 * UBL (R Package)
 * IRon (R Package)
 * uba (R Package)
+
+Note: the R package uba (0.7.7) does not compile on R >= 4.5, so use R 4.4.x.
+
 
